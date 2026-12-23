@@ -89,8 +89,8 @@ echo    --------------------  CCTV  CAMERA  (RTSP)  --------------------
 echo.
 echo     This connects to a TP-Link Tapo / RTSP IP camera over the network.
 echo.
-echo     BEFORE it can connect, the camera's address must be set in the
-echo     file  test_rtsp.py  (line with RTSP_URL), in this format:
+echo     BEFORE it can connect, the camera's address must be in a file called
+echo     camera.txt  (in this same folder), on one line, in this format:
 echo         rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2
 echo.
 echo     The camera and THIS laptop must be on the SAME Wi-Fi network.

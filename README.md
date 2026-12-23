@@ -47,8 +47,17 @@ Open http://localhost:8501
 ```bash
 pip install opencv-python ultralytics supervision
 python test_camera.py        # webcam test
-python test_rtsp.py          # Tapo RTSP test (edit RTSP_URL first)
+python test_rtsp.py          # Tapo RTSP test (put its address in camera.txt first)
 ```
+
+The camera's address includes its password, so it goes in a file called `camera.txt`
+with one line, `rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2`. Git ignores that file.
+
+### Open it from another device (optional)
+
+SentinelAI has no login, so by default only the computer running it can open it.
+On a network you trust, start the dashboard with
+`streamlit run dashboard/dashboard.py --server.address 0.0.0.0`.
 
 ### Add knife detection (optional)
 

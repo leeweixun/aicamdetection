@@ -30,6 +30,11 @@ wanted_faces/*.jpg
 wanted_faces/*.jpeg
 wanted_faces/*.png
 
+# ---- Logins and logs (never upload) ----
+camera.txt
+.env
+_backend_*.txt
+
 # ---- OS / IDE ----
 .DS_Store
 Thumbs.db

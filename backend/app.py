@@ -84,7 +84,8 @@ else:
     FaceRecognitionEngine = None
 
 app = Flask(__name__)
-CORS(app)
+# In a browser, only the dashboard may talk to this server.
+CORS(app, origins=["http://localhost:8501", "http://127.0.0.1:8501"])
 
 zone_manager = ZoneManager()
 historical_engine = HistoricalEngine()
@@ -560,7 +561,7 @@ def api_patrol_status(patrol_id):
     return jsonify({"patrol_id": patrol_id, "status": status})
 
 
-def start_server(host="0.0.0.0", port=5000):
+def start_server(host="127.0.0.1", port=5000):
     initialize_system()
 
     risk_thread = threading.Thread(target=risk_computation_loop, daemon=True)

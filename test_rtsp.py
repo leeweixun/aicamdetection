@@ -1,6 +1,6 @@
 """
 Test RTSP connection with TP-Link Tapo C200/C210.
-Edit the RTSP_URL below with your camera's credentials.
+Put your camera's address in camera.txt first (see below).
 Press 'q' to quit.
 """
 
@@ -17,12 +17,25 @@ sys.path.insert(0, os.path.dirname(__file__))
 from backend.realtime_detector import RealtimeDetector
 
 # ============================================================
-#  EDIT THIS with your TP-Link Tapo camera details:
-#  Format: rtsp://username:password@CAMERA_IP:554/stream1
+#  YOUR CAMERA'S ADDRESS goes in a file called camera.txt, next to this one.
+#  It holds a password, and Git ignores that file, so it never gets uploaded.
+#  One line:  rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2
 #  - stream1 = high quality
 #  - stream2 = low quality (better for AI processing)
 # ============================================================
-RTSP_URL = "rtsp://AmirCam:TPBogdan4728@10.252.29.10:554/stream2"
+def camera_address():
+    """Read the camera's address from the RTSP_URL setting or from camera.txt."""
+    address = os.environ.get("RTSP_URL", "").strip()
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera.txt")
+    if not address and os.path.exists(path):
+        with open(path, encoding="utf-8-sig") as f:
+            address = f.read().strip()
+    if not address:
+        print("[ERROR] No camera address yet.")
+        print("Make a file called camera.txt next to test_rtsp.py, with one line:")
+        print("  rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2")
+        sys.exit(1)
+    return address
 
 
 def open_stream(url):
@@ -40,9 +53,10 @@ def open_stream(url):
 
 
 def main():
+    url = camera_address()
     print("=" * 50)
     print("  SentinelAI - RTSP Camera Test")
-    print(f"  Connecting to: {RTSP_URL}")
+    print(f"  Connecting to: {url.split('@')[-1]}")  # never show the login on screen
     print("  Press 'q' to quit")
     print("=" * 50)
 
@@ -50,7 +64,7 @@ def main():
         camera_location={"lat": 3.1466, "lon": 101.7108}
     )
 
-    cap = open_stream(RTSP_URL)
+    cap = open_stream(url)
     if cap is None:
         print("[ERROR] Cannot connect to RTSP stream.")
         print("Check:")
@@ -79,7 +93,7 @@ def main():
             cap = None
             attempts = 0
             while cap is None:
-                cap = open_stream(RTSP_URL)
+                cap = open_stream(url)
                 if cap is None:
                     attempts += 1
                     backoff = min(2 + attempts * 2, 15)

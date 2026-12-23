@@ -86,9 +86,9 @@ that before continuing (recheck username/password, IP, that RTSP is enabled).
 
 ## STEP 5 — Run AI detection on the Tapo camera (~5 min)
 
-1. Open `test_rtsp.py`, edit **line 21** with your real URL:
-   ```python
-   RTSP_URL = "rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2"
+1. Make a file called `camera.txt` next to `test_rtsp.py`, with your real URL on one line:
+   ```text
+   rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream2
    ```
 2. Run:
    ```powershell

@@ -5,3 +5,7 @@ primaryColor = "#1d4e89"
 backgroundColor = "#000000"
 secondaryBackgroundColor = "#0a0c10"
 textColor = "#e8eaf0"
+
+[server]
+# Only this computer can open the dashboard (see README to change that)
+address = "localhost"
